@@ -1,6 +1,9 @@
 # Project Setup
 
-- Go to the project's directory at `/ProjectName/ApiOrPanelOrSiteDirectory/`
-- Run `Start`
-- Open a browser tab
-- Go to `https://development-domain.local`
+Use the standard local environment by default to develop, test, and review features. Set up the development machine with `/HolismHolding/Setup/Dev`.
+
+1. Identify the Runnable, tenant, and required processes from `Common/Dependencies`, `Common/Tenants`, and the process directories. Review `Common/Settings.json`, any process `SettingsOverride.json`, and the effective connection strings. Production uses settings from its deployment instance.
+2. From each required process directory, run `Detached=Detached Start` and check its startup logs and response. Start the supporting APIs before testing the site or panel. API startup brings up the Runnable's local database container when needed. Use the generated HTTPS `.local` URLs for the selected tenant.
+3. Before testing writes, verify the site or panel's effective API URL and the API's effective database connection. Confirm the tenant and database with a known record. For media operations, verify the effective storage provider and write destination. The site can display images from the tenant's production storage host. Keep uploads and deletes on local disk storage or a separate development storage target.
+4. When the task needs production data, use `/HolismHolding/Commands/Import <production-domain> [database]` after the local database container is running. It restores existing deployment backups into the local Runnable. Supply an exact database name when one database is sufficient. Omitting it imports all eligible databases. Confirm the source instance and selected databases, and preserve valuable local data before restoring any database that might contain it. Treat the restore as replacing the selected local data.
+5. Run `Build` from the relevant process directory and verify the feature in the browser at its standard local URL. Leave the required processes running for owner review. Share the preview URLs, the effective API and database destinations, the storage destination when relevant, and the verification result.
